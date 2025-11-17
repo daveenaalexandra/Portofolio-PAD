@@ -1,34 +1,38 @@
-Sistem Portofolio Proyek (API Backend)Ini adalah backend REST API yang komprehensif yang dibangun menggunakan Laravel. Sistem ini dirancang untuk mengelola portofolio proyek digital untuk sebuah organisasi atau universitas (seperti Proyek "PAD" UGM).API ini menangani manajemen data untuk pengguna (mahasiswa), proyek, perusahaan rekanan, dan komentar, serta menyediakan otentikasi yang aman menggunakan Laravel Sanctum.Fitur unik dari API ini adalah:Otentikasi Google: Login dibatasi hanya untuk email yang berdomain @mail.ugm.ac.id atau @ugm.ac.id.Relasi Tim yang Detail: Menggunakan tabel pivot many-to-many (user_projects) yang menyimpan peran spesifik (role) untuk setiap anggota tim dalam sebuah proyek (misalnya, 'pm', 'fe', 'be').Data Seeder: Dilengkapi dengan database seeder untuk mengisi data palsu (proyek, pengguna, komentar) secara otomatis, ideal untuk testing dan pengembangan frontend.Arsitektur DatabaseStruktur database dirancang untuk menjadi relasional dan efisien, berpusat pada proyek dan pengguna.users: Menyimpan data mahasiswa/anggota (info profil, kontak, peran 'admin' atau 'member').projects: Menyimpan detail setiap proyek (judul, deskripsi, tautan video, tipe proyek).companies: Menyimpan daftar perusahaan rekanan.comments: Menyimpan komentar yang terkait dengan user_id dan project_id.user_projects: Tabel pivot Many-to-Many yang menghubungkan users dan projects, serta menyimpan kolom role untuk setiap anggota tim.Fitur UtamaOtentikasi Sanctum: Login & Logout berbasis token.Manajemen Proyek: Membuat proyek baru dan menugaskan anggota tim (students) dengan peran mereka dalam satu request atomik.Manajemen Komentar: Menambahkan komentar pada proyek.Validasi Data: Menggunakan Form Request (DataProjectRequest) untuk validasi backend yang kuat.Eager Loading: Endpoint (seperti detail proyek) dioptimalkan dengan eager loading untuk menghindari masalah N+1 query.Seeding Data: Termasuk Factory dan Seeder untuk Users, Projects, Companies, dan Comments.Instalasi & SetupUntuk menjalankan proyek ini di lingkungan lokal:Clone repositori:git clone [URL_REPO_ANDA]
+API Backend Portofolio Proyek SIMPAD Ini adalah backend REST API yang komprehensif, dibangun menggunakan Laravel 10, untuk sistem manajemen portofolio proyek. API ini dirancang untuk menangani semua kebutuhan data untuk aplikasi frontend (seperti React/Vue), yang menampilkan proyek-proyek mahasiswa (mirip dengan portofolio PAD UGM).Fitur utama dari API ini mencakup otentikasi aman berbasis token (Sanctum), manajemen relasi tim yang detail (lengkap dengan peran per proyek), dan database seeder canggih untuk menghasilkan data dummy yang realistis untuk pengembangan dan presentasi.Fitur UtamaOtentikasi Sanctum: Sistem login (POST /login/google) dan logout (POST /logout) berbasis token yang aman.Validasi Email Khusus: Otentikasi dibatasi hanya untuk email yang berdomain @mail.ugm.ac.id atau @ugm.ac.id.Manajemen Tim & Peran: Menggunakan tabel pivot (user_projects) untuk membuat relasi many-to-many antara users dan projects, dengan kolom role khusus untuk mencatat peran setiap anggota (misal: 'pm', 'fe', 'be').Validasi Form Request: Menggunakan Form Request kustom (DataProjectRequest) untuk validasi backend yang bersih dan kuat saat membuat proyek baru.Database Seeder & Factory: Dilengkapi dengan seeder dan factory untuk Users, Projects, Companies, dan Comments. Seeder secara otomatis membuat relasi tim dan komentar yang realistis.Optimasi Kueri: Endpoint untuk detail data (seperti GET /project/{id}) menggunakan eager loading (with()) untuk mencegah masalah N+1 query dan memastikan performa API tetap cepat.Arsitektur DatabaseAPI ini menggunakan 5 tabel utama untuk mengelola data:users: Menyimpan data mahasiswa/anggota, termasuk info profil, kontak, dan peran (admin atau member).projects: Menyimpan semua detail proyek, seperti judul, deskripsi, tautan video, dan tipe proyek (pad1, pad2, pad12).companies: Menyimpan daftar perusahaan rekanan.comments: Menyimpan komentar dari pengguna yang terkait dengan proyek tertentu.user_projects: Tabel pivot penting yang menghubungkan users dan projects. Ini adalah inti dari fitur manajemen tim, karena tabel ini juga menyimpan kolom role (pm, uiux, fe, be, dev).Instalasi & Setup LokalPanduan ini untuk menjalankan API di lingkungan lokal Anda.1. Persiapan AwalClone repositori ini:git clone [URL_REPO_ANDA]
 cd [NAMA_FOLDER_PROYEK]
-Install dependensi PHP:composer install
-Setup Environment:Salin file .env.example menjadi .env.Atur koneksi database Anda (DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD).Jalankan Perintah Laravel:# Buat application key
+Install dependensi PHP (Composer):composer install
+Salin file environment dan buat app key:cp .env.example .env
 php artisan key:generate
-
-# Jalankan migrasi DAN seeder
-# (Ini akan menghapus database Anda dan mengisinya dengan data palsu)
-php artisan migrate:fresh --seed
-Jalankan Server:php artisan serve
-API Anda sekarang berjalan di http://localhost:8000.Panduan Endpoint APISemua endpoint diawali dengan /api.1. Otentikasi (AuthController)POST /login/googleMencoba login atau mendaftar (register) pengguna baru menggunakan email Google.Validasi: Email wajib berakhiran @mail.ugm.ac.id atau @ugm.ac.id.Body (JSON):{
+2. Setup DatabaseBuka file .env yang baru saja Anda buat.Perbarui variabel DB_ dengan kredensial database MySQL lokal Anda:DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=laravel
+DB_USERNAME=root
+DB_PASSWORD=
+3. Migrasi & Seeding (PENTING)Jalankan perintah ini di terminal Anda. Perintah ini akan:migrate:fresh: Menghapus semua tabel lama (jika ada) dan menjalankan semua file migrasi Anda untuk membangun struktur database yang baru dan bersih.--seed: Menjalankan file DatabaseSeeder.php untuk mengisi database Anda dengan data dummy yang realistis (users, projects, companies, comments, dan relasi tim).php artisan migrate:fresh --seed
+4. Jalankan Serverphp artisan serve
+API Anda sekarang berjalan dan siap diuji di http://localhost:8000Panduan Endpoint API (Dokumentasi)Semua endpoint diawali dengan prefiks /api.Rute OtentikasiPOST /login/googleMencoba login atau mendaftar (register) pengguna. Jika email belum ada, pengguna baru akan dibuat (firstOrCreate).Otentikasi: PublikCatatan: Email wajib berakhiran @mail.ugm.ac.id atau @ugm.ac.id.Body (JSON):{
   "email": "nama.anda@mail.ugm.ac.id"
 }
-Respons Sukses (200):{
+Respons Sukses (200 OK):{
   "status": "success",
   "message": "Login Success",
-  "user": { ... },
+  "user": {
+    "user_id": 1,
+    "username": "nama.anda",
+    "email": "nama.anda@mail.ugm.ac.id",
+    ...
+  },
   "authorisation": {
-    "token": "12|ABC...",
+    "token": "1|aBcDeFgHiJkLmNoPqRsTuVwXyZ...",
     "type": "bearer"
   }
 }
-POST /logoutMembutuhkan Otentikasi (Bearer Token).Menghapus (revoke) token yang sedang digunakan.Respons Sukses (200):{
-  "status": "success",
-  "message": "Successfully logged out. Token revoked."
-}
-GET /userMembutuhkan Otentikasi (Bearer Token).Mendapatkan data pengguna yang sedang login.2. Proyek & Komentar (ProjectController, NavProjectController, CommentController)POST /addprojectMembutuhkan Otentikasi (Bearer Token).Membuat proyek baru dan menugaskan anggota tim (mahasiswa).Body (JSON) (Validasi oleh DataProjectRequest):{
-  "title": "Judul Proyek Baru",
-  "description": "Deskripsi lengkap proyek.",
+POST /logoutMenghapus (revoke) token yang sedang digunakan untuk request.Otentikasi: Membutuhkan Bearer TokenGET /userMendapatkan detail pengguna yang sedang login (berdasarkan token).Otentikasi: Membutuhkan Bearer TokenRute Proyek & KomentarPOST /addprojectMembuat proyek baru dan langsung menugaskan anggota tim (mahasiswa) beserta peran mereka.Otentikasi: Membutuhkan Bearer TokenValidasi: Menggunakan DataProjectRequest untuk memastikan semua data valid.Body (JSON):{
+  "title": "Proyek Baru Saya",
+  "description": "Ini adalah deskripsi dari proyek baru saya.",
   "cover_image_url": "[https://example.com/cover.jpg](https://example.com/cover.jpg)",
-  "youtube_video_url": "[https://www.youtube.com/watch?v=](https://www.youtube.com/watch?v=)...",
+  "youtube_video_url": "[https://www.youtube.com/watch?v=dQw4w9WgXcQ](https://www.youtube.com/watch?v=dQw4w9WgXcQ)",
   "project_year": 2025,
   "project_type": "pad1",
   "students": [
@@ -37,7 +41,7 @@ GET /userMembutuhkan Otentikasi (Bearer Token).Mendapatkan data pengguna yang se
     { "user_id": 3, "role": "fe" }
   ]
 }
-POST /project/{project_id}/commentsMembutuhkan Otentikasi (Bearer Token).Menambahkan komentar baru ke sebuah proyek.Parameter URL: {project_id} (ID proyek, misal: 1)Body (JSON):{
+POST /project/{project_id}/commentsMenambahkan komentar baru ke sebuah proyek.Otentikasi: Membutuhkan Bearer TokenParameter URL: {project_id} (misal: /api/project/1/comments)Body (JSON):{
   "content": "Ini adalah isi komentar saya."
 }
-GET /projectRute publik untuk mendapatkan daftar proyek (dipaginasi, 6 per halaman).Query Params (Opsional): ?page=2GET /project/{id}Rute publik untuk mendapatkan detail lengkap dari satu proyek, termasuk daftar anggota tim (users) dan semua komentarnya (comments).Parameter URL: {id} (ID proyek, misal: 1)3. Mahasiswa & Data Pendukung (NavMahasiswaController, NavHomeController)GET /mahasiswaRute publik untuk mendapatkan daftar semua pengguna (mahasiswa).GET /mahasiswa/{id}Rute publik untuk mendapatkan profil detail satu mahasiswa, termasuk daftar proyek yang pernah diikutinya (projects).Parameter URL: {id} (ID user, misal: 1)GET /companyRute publik untuk mendapatkan daftar semua perusahaan rekanan.GET /homeRute publik gabungan untuk dashboard utama. Mengembalikan data companies dan projects (paginasi).GET /studentsRute publik sederhana, mengembalikan user_id dan fullname dari semua user. Dirancang untuk mengisi dropdown di frontend saat akan menambahkan anggota tim ke proyek baru.
+GET /projectMengambil daftar semua proyek (dipaginasi, 6 proyek per halaman).Otentikasi: PublikQuery Params (Opsional): ?page=2GET /project/{id}Mengambil data detail dari satu proyek, lengkap dengan daftar anggota tim (users) dan semua komentarnya (comments).Otentikasi: PublikParameter URL: {id} (misal: /api/project/1)Rute Navigasi & Data PendukungGET /mahasiswaMengambil daftar semua pengguna (mahasiswa) dalam sistem.Otentikasi: PublikGET /mahasiswa/{id}Mengambil profil detail dari satu mahasiswa, lengkap dengan daftar proyek yang pernah diikutinya (projects).Otentikasi: PublikParameter URL: {id} (misal: /api/mahasiswa/1)GET /companyMengambil daftar semua perusahaan rekanan.Otentikasi: PublikGET /homeEndpoint gabungan untuk dashboard utama. Mengembalikan data companies dan projects (paginasi).Otentikasi: PublikGET /studentsEndpoint ringan untuk mengambil user_id dan fullname semua user. Didesain untuk mengisi dropdown di frontend (misalnya saat memilih anggota tim untuk POST /addproject).Otentikasi: Publik
