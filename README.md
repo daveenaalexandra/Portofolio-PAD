@@ -1,66 +1,43 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+Sistem Portofolio Proyek (API Backend)Ini adalah backend REST API yang komprehensif yang dibangun menggunakan Laravel. Sistem ini dirancang untuk mengelola portofolio proyek digital untuk sebuah organisasi atau universitas (seperti Proyek "PAD" UGM).API ini menangani manajemen data untuk pengguna (mahasiswa), proyek, perusahaan rekanan, dan komentar, serta menyediakan otentikasi yang aman menggunakan Laravel Sanctum.Fitur unik dari API ini adalah:Otentikasi Google: Login dibatasi hanya untuk email yang berdomain @mail.ugm.ac.id atau @ugm.ac.id.Relasi Tim yang Detail: Menggunakan tabel pivot many-to-many (user_projects) yang menyimpan peran spesifik (role) untuk setiap anggota tim dalam sebuah proyek (misalnya, 'pm', 'fe', 'be').Data Seeder: Dilengkapi dengan database seeder untuk mengisi data palsu (proyek, pengguna, komentar) secara otomatis, ideal untuk testing dan pengembangan frontend.Arsitektur DatabaseStruktur database dirancang untuk menjadi relasional dan efisien, berpusat pada proyek dan pengguna.users: Menyimpan data mahasiswa/anggota (info profil, kontak, peran 'admin' atau 'member').projects: Menyimpan detail setiap proyek (judul, deskripsi, tautan video, tipe proyek).companies: Menyimpan daftar perusahaan rekanan.comments: Menyimpan komentar yang terkait dengan user_id dan project_id.user_projects: Tabel pivot Many-to-Many yang menghubungkan users dan projects, serta menyimpan kolom role untuk setiap anggota tim.Fitur UtamaOtentikasi Sanctum: Login & Logout berbasis token.Manajemen Proyek: Membuat proyek baru dan menugaskan anggota tim (students) dengan peran mereka dalam satu request atomik.Manajemen Komentar: Menambahkan komentar pada proyek.Validasi Data: Menggunakan Form Request (DataProjectRequest) untuk validasi backend yang kuat.Eager Loading: Endpoint (seperti detail proyek) dioptimalkan dengan eager loading untuk menghindari masalah N+1 query.Seeding Data: Termasuk Factory dan Seeder untuk Users, Projects, Companies, dan Comments.Instalasi & SetupUntuk menjalankan proyek ini di lingkungan lokal:Clone repositori:git clone [URL_REPO_ANDA]
+cd [NAMA_FOLDER_PROYEK]
+Install dependensi PHP:composer install
+Setup Environment:Salin file .env.example menjadi .env.Atur koneksi database Anda (DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD).Jalankan Perintah Laravel:# Buat application key
+php artisan key:generate
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
-
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Jalankan migrasi DAN seeder
+# (Ini akan menghapus database Anda dan mengisinya dengan data palsu)
+php artisan migrate:fresh --seed
+Jalankan Server:php artisan serve
+API Anda sekarang berjalan di http://localhost:8000.Panduan Endpoint APISemua endpoint diawali dengan /api.1. Otentikasi (AuthController)POST /login/googleMencoba login atau mendaftar (register) pengguna baru menggunakan email Google.Validasi: Email wajib berakhiran @mail.ugm.ac.id atau @ugm.ac.id.Body (JSON):{
+  "email": "nama.anda@mail.ugm.ac.id"
+}
+Respons Sukses (200):{
+  "status": "success",
+  "message": "Login Success",
+  "user": { ... },
+  "authorisation": {
+    "token": "12|ABC...",
+    "type": "bearer"
+  }
+}
+POST /logoutMembutuhkan Otentikasi (Bearer Token).Menghapus (revoke) token yang sedang digunakan.Respons Sukses (200):{
+  "status": "success",
+  "message": "Successfully logged out. Token revoked."
+}
+GET /userMembutuhkan Otentikasi (Bearer Token).Mendapatkan data pengguna yang sedang login.2. Proyek & Komentar (ProjectController, NavProjectController, CommentController)POST /addprojectMembutuhkan Otentikasi (Bearer Token).Membuat proyek baru dan menugaskan anggota tim (mahasiswa).Body (JSON) (Validasi oleh DataProjectRequest):{
+  "title": "Judul Proyek Baru",
+  "description": "Deskripsi lengkap proyek.",
+  "cover_image_url": "[https://example.com/cover.jpg](https://example.com/cover.jpg)",
+  "youtube_video_url": "[https://www.youtube.com/watch?v=](https://www.youtube.com/watch?v=)...",
+  "project_year": 2025,
+  "project_type": "pad1",
+  "students": [
+    { "user_id": 1, "role": "pm" },
+    { "user_id": 2, "role": "be" },
+    { "user_id": 3, "role": "fe" }
+  ]
+}
+POST /project/{project_id}/commentsMembutuhkan Otentikasi (Bearer Token).Menambahkan komentar baru ke sebuah proyek.Parameter URL: {project_id} (ID proyek, misal: 1)Body (JSON):{
+  "content": "Ini adalah isi komentar saya."
+}
+GET /projectRute publik untuk mendapatkan daftar proyek (dipaginasi, 6 per halaman).Query Params (Opsional): ?page=2GET /project/{id}Rute publik untuk mendapatkan detail lengkap dari satu proyek, termasuk daftar anggota tim (users) dan semua komentarnya (comments).Parameter URL: {id} (ID proyek, misal: 1)3. Mahasiswa & Data Pendukung (NavMahasiswaController, NavHomeController)GET /mahasiswaRute publik untuk mendapatkan daftar semua pengguna (mahasiswa).GET /mahasiswa/{id}Rute publik untuk mendapatkan profil detail satu mahasiswa, termasuk daftar proyek yang pernah diikutinya (projects).Parameter URL: {id} (ID user, misal: 1)GET /companyRute publik untuk mendapatkan daftar semua perusahaan rekanan.GET /homeRute publik gabungan untuk dashboard utama. Mengembalikan data companies dan projects (paginasi).GET /studentsRute publik sederhana, mengembalikan user_id dan fullname dari semua user. Dirancang untuk mengisi dropdown di frontend saat akan menambahkan anggota tim ke proyek baru.
