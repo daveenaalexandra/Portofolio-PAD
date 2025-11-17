@@ -1,0 +1,146 @@
+@baseUrl = http://localhost:8000/api
+@token =
+@projectId = 1
+@userId = 1
+
+========================================================
+=                 AUTHENTICATION FLOW                 =
+========================================================
+
+### 1) LOGIN WITH GOOGLE (GET TOKEN)
+# - Jalankan ini dulu.
+# - Copy "token" dari response.
+# - Paste ke variabel @token di bagian atas.
+
+# @name googleLogin
+POST {{baseUrl}}/login/google
+Content-Type: application/json
+
+{
+  "email": "daveenaalexandrapentury@mail.ugm.ac.id"
+}
+
+========================================================
+=                   AUTHENTICATED ROUTES              =
+========================================================
+
+### GET AUTHENTICATED USER
+# Requires: @token
+
+# @name getAuthUser
+GET {{baseUrl}}/user
+Accept: application/json
+Authorization: Bearer {{token}}
+
+
+### LOGOUT
+# Requires: @token
+
+# @name logout
+POST {{baseUrl}}/logout
+Accept: application/json
+Authorization: Bearer {{token}}
+
+========================================================
+=                    PROJECT ROUTES                    =
+========================================================
+
+### CREATE NEW PROJECT
+# Requires: @token
+# Note:
+# - "students" array harus menggunakan user_id yang valid.
+# - Cek dengan endpoint GET /students
+
+# @name addProject
+POST {{baseUrl}}/addproject
+Accept: application/json
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "New PAD Project Title",
+  "description": "This is a detailed description of the new project.",
+  "cover_image_url": "https://example.com/cover.jpg",
+  "youtube_video_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  "project_year": 2025,
+  "project_type": "pad1",
+  "students": [
+    { "user_id": 1, "role": "pm" },
+    { "user_id": 2, "role": "be" },
+    { "user_id": 3, "role": "fe" }
+  ]
+}
+
+### ADD COMMENT TO PROJECT
+
+# Requires: @token
+# Change @projectId if needed.
+
+# @name addComment
+POST {{baseUrl}}/project/{{projectId}}/comments
+Accept: application/json
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "content": "This is a test comment on the project."
+}
+
+========================================================
+=                PUBLIC READ-ONLY ROUTES               =
+========================================================
+
+### HOME PAGE DATA (Companies + Projects)
+
+# @name getHome
+GET {{baseUrl}}/home
+Accept: application/json
+
+
+### GET ALL COMPANIES
+
+# @name getCompanies
+GET {{baseUrl}}/company
+Accept: application/json
+
+
+### GET ALL PROJECTS (Paginated)
+
+# @name getProjects
+GET {{baseUrl}}/project
+Accept: application/json
+
+
+### GET PROJECTS PAGE 2
+
+# @name getProjectsPage2
+GET {{baseUrl}}/project?page=2
+Accept: application/json
+
+
+### GET PROJECT DETAIL
+
+# @name getProjectDetail
+GET {{baseUrl}}/project/{{projectId}}
+Accept: application/json
+
+
+### GET ALL MAHASISWA (Users)
+
+# @name getMahasiswa
+GET {{baseUrl}}/mahasiswa
+Accept: application/json
+
+
+### GET MAHASISWA DETAIL
+
+# @name getMahasiswaDetail
+GET {{baseUrl}}/mahasiswa/{{userId}}
+Accept: application/json
+
+
+### GET STUDENTS LIST (FOR DROPDOWN)
+
+# @name getStudentsList
+GET {{baseUrl}}/students
+Accept: application/json
